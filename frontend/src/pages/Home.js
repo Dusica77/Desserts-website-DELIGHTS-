@@ -125,7 +125,7 @@ const Home = () => {
                   maxWidth: '500px'
                 }}
               >
-                 DELIGHTS - a lovely theme packed with everything one restaurant, chocolaterie or pastry shop may need.
+                 DELIGHTS - a lovely theme packed with everything a chocolaterie or pastry shop may need.
               </Typography>
               <Box sx={{ display: 'flex', gap: 3, flexWrap: 'wrap' }}>
                 <Button 
@@ -175,7 +175,7 @@ const Home = () => {
                 <Box
                   component="img"
                   src="https://images.unsplash.com/photo-1559715745-e1b33a271c8f?w=600&h=700&fit=crop"
-                  alt="Dolcino Cafe"
+                  alt="Delights Cafe"
                   sx={{
                     width: '100%',
                     height: '500px',

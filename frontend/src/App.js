@@ -9,7 +9,7 @@ import Checkout from './pages/Checkout';
 import Confirmation from './pages/Confirmation';
 import { CartProvider } from './context/CartContext';
 
-// Enhanced Pink & White Cafe Theme
+
 const theme = createTheme({
   palette: {
     primary: {
