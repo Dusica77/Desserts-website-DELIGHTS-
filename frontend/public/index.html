@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <script src="/config.js"></script>
     <meta charset="utf-8" />
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#D4A5A5" />
     <meta
       name="description"
-      content="Dolcino - A beautiful cafe and pastry shop offering exquisite desserts and coffee experiences."
+      content="Delights - A beautiful cafe and pastry shop offering exquisite desserts and coffee experiences."
     />
     
     <!-- Google Fonts -->
@@ -15,10 +16,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     
-    <title>Dolcino | Exquisite Cafe & Pastry Shop</title>
+    <title>Delights | Exquisite Cafe & Pastry Shop</title>
     
     <style>
-      /* Loading animation */
+      
       .loading-spinner {
         position: fixed;
         top: 50%;
@@ -87,7 +88,7 @@
     <!-- Loading screen -->
     <div id="loading" class="loading-spinner">
       <div class="spinner"></div>
-      <div class="loading-text">Dolcino</div>
+      <div class="loading-text">Delights</div>
     </div>
     
     <div id="root"></div>
@@ -99,8 +100,129 @@
           if (loadingElement) {
             loadingElement.style.display = 'none';
           }
-        }, 1200);
+        }, 1000);
       });
+
+
+      // API Configuration
+const API_BASE_URL = 'http://localhost:5000/api';
+let currentUserId = localStorage.getItem('userId') || 'guest_' + Date.now();
+localStorage.setItem('userId', currentUserId);
+
+// API Functions
+const api = {
+    // Cart endpoints
+    async getCart() {
+        const response = await fetch(`${API_BASE_URL}/cart/${currentUserId}`);
+        return response.json();
+    },
+    
+    async addToCart(productId, quantity = 1) {
+        const response = await fetch(`${API_BASE_URL}/cart/add`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ userId: currentUserId, productId, quantity })
+        });
+        return response.json();
+    },
+    
+    async updateQuantity(productId, quantity) {
+        const response = await fetch(`${API_BASE_URL}/cart/update`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ userId: currentUserId, productId, quantity })
+        });
+        return response.json();
+    },
+    
+    async removeFromCart(productId) {
+        const response = await fetch(`${API_BASE_URL}/cart/remove`, {
+            method: 'DELETE',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ userId: currentUserId, productId })
+        });
+        return response.json();
+    },
+    
+    async clearCart() {
+        const response = await fetch(`${API_BASE_URL}/cart/clear`, {
+            method: 'DELETE',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ userId: currentUserId })
+        });
+        return response.json();
+    },
+    
+    // Order endpoints
+    async createOrder(customer, paymentMethod, cartData) {
+        const response = await fetch(`${API_BASE_URL}/orders/create`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                userId: currentUserId,
+                customer,
+                paymentMethod,
+                cartData
+            })
+        });
+        return response.json();
+    },
+    
+    async getOrder(orderId) {
+        const response = await fetch(`${API_BASE_URL}/orders/${orderId}`);
+        return response.json();
+    },
+    
+    async getUserOrders() {
+        const response = await fetch(`${API_BASE_URL}/orders?userId=${currentUserId}`);
+        return response.json();
+    },
+    
+    // Product endpoints
+    async getProducts() {
+        const response = await fetch(`${API_BASE_URL}/products`);
+        return response.json();
+    }
+};
+
+// Example usage in your cart page
+async function loadCart() {
+    try {
+        const result = await api.getCart();
+        if (result.success) {
+            displayCartItems(result.data);
+        }
+    } catch (error) {
+        console.error('Error loading cart:', error);
+    }
+}
+
+async function checkout() {
+    const customer = {
+        name: document.getElementById('customerName').value,
+        email: document.getElementById('customerEmail').value,
+        phone: document.getElementById('customerPhone').value,
+        address: {
+            street: document.getElementById('address').value,
+            city: document.getElementById('city').value,
+            zipCode: document.getElementById('zipcode').value
+        }
+    };
+    
+    const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+    
+    const result = await api.createOrder(customer, paymentMethod);
+    
+    if (result.success) {
+        alert(`Order placed successfully! Order ID: ${result.data.orderId}`);
+        window.location.href = `order-confirmation.html?orderId=${result.data.orderId}`;
+    } else {
+        alert('Error placing order: ' + result.message);
+    }
+}
+
+// Load cart when page loads
+document.addEventListener('DOMContentLoaded', loadCart);
     </script>
   </body>
 </html>
