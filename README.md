@@ -121,46 +121,6 @@ Backend API: http://localhost:5000
 
 API Documentation: http://localhost:5000/api-docs (if configured)
 
-Usage
-For Customers
-Browse Menu
-
-View all available desserts and pastries on the homepage
-
-Navigate through different product categories
-
-Filter Products
-
-Filter by categories such as Signature, Classics, and Pastries
-
-Search for specific items
-
-Shopping Cart
-
-Add items to cart with desired quantities
-
-Update quantities or remove items from cart
-
-View cart total in real-time
-
-Checkout Process
-
-Complete a multi-step checkout process
-
-Provide shipping and payment information
-
-Review order before submission
-
-Receive order confirmation with tracking details
-
-Order Management
-
-View order history
-
-Track current orders
-
-Receive email notifications (if configured)
-
 API Endpoints
 
 Products
